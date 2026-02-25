@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
     View,
     StyleSheet,
@@ -16,6 +16,9 @@ const { width, height } = Dimensions.get('window');
 const ONBOARDING_BG = require('../assets/images/onboarding.png');
 
 const OnboardingScreen = ({ navigation }: any) => {
+    useEffect(() => {
+        navigation.preload('Home');
+    })
     return (
         <View style={styles.container}>
             <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />

@@ -1,27 +1,27 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {
     View,
     StyleSheet,
     TouchableOpacity,
-    SafeAreaView,
     Image,
     Dimensions,
 } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { Colors } from '../constant/Colors';
 import AppText from '../components/AppText';
-import { ChevronLeft, Locate, Phone, Target } from 'lucide-react-native';
+import { ChevronLeft, Phone, Target } from 'lucide-react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
 const TrackingScreen = ({ navigation }: any) => {
-    // Sample coordinates
     const coffeeShopCoord = { latitude: -6.223, longitude: 106.812 };
     const courierCoord = { latitude: -6.225, longitude: 106.814 };
     const destinationCoord = { latitude: -6.228, longitude: 106.816 };
 
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <MapView
                 style={styles.map}
                 initialRegion={{
@@ -97,13 +97,14 @@ const TrackingScreen = ({ navigation }: any) => {
                     </View>
                 </View>
             </SafeAreaView>
-        </View>
+        </SafeAreaView>
     );
 };
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        width: width,
     },
     map: {
         ...StyleSheet.absoluteFillObject,
